@@ -1,0 +1,365 @@
+
+/* ==========================================
+   REPRICE — MINT & CLOUD THEME
+   Complete UI Design
+   ========================================== */
+
+:root {
+    --primary: #70BBAA;
+    --primary-dark: #398C7D;
+    --mint-light: #C9E9E5;
+    --cloud: #F0F8F8;
+    --blue: #557F9C;
+    --dark: #203B46;
+    --text: #49636B;
+    --muted: #82969B;
+    --border: #DCEBE8;
+    --white: #FFFFFF;
+}
+
+/* Main application */
+
+.stApp {
+    background: #F7FBFA;
+    color: var(--dark);
+    font-family: "Inter", sans-serif;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(255,255,255,0.9);
+}
+
+.block-container {
+    max-width: 1250px;
+    padding: 2rem 2rem 3rem;
+}
+
+/* Headings */
+
+h1, h2, h3, h4 {
+    color: var(--dark) !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-size: 2.35rem !important;
+}
+
+p, li {
+    color: var(--text);
+    line-height: 1.65;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background: #F0F8F8;
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.5rem;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2 {
+    color: #315B68 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #DCEFEA;
+}
+
+/* Metric cards */
+
+[data-testid="stMetric"] {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.15rem;
+    box-shadow: 0 5px 20px rgba(44,91,91,0.05);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted) !important;
+    font-weight: 600;
+}
+
+[data-testid="stMetricValue"] {
+    color: #347D72 !important;
+    font-weight: 800;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background: var(--primary);
+    color: #123E39;
+    border: 1px solid var(--primary);
+    border-radius: 11px;
+    padding: 0.58rem 1.2rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: var(--primary-dark);
+    color: white;
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Input fields */
+
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--dark);
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(112,187,170,0.16);
+}
+
+/* Dropdowns */
+
+[data-baseweb="select"] > div {
+    background: white;
+    border-color: var(--border);
+    border-radius: 10px;
+}
+
+/* Tabs */
+
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+[data-testid="stTabs"] button[role="tab"] {
+    color: var(--text);
+    padding: 0.7rem 1rem;
+}
+
+[data-testid="stTabs"] button[aria-selected="true"] {
+    color: var(--primary-dark);
+    border-bottom: 3px solid var(--primary);
+    font-weight: 700;
+}
+
+/* Expanders */
+
+[data-testid="stExpander"] {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+/* Dataframes and tables */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Alerts */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Charts */
+
+[data-testid="stPlotlyChart"],
+[data-testid="stVegaLiteChart"],
+[data-testid="stPyplot"] {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 0.5rem;
+}
+
+/* Dividers */
+
+hr {
+    border-color: var(--border);
+}
+
+/* Custom hero section */
+
+.rp-hero {
+    background: linear-gradient(
+        120deg,
+        #E7F5F1,
+        #F3F9FC
+    );
+    border: 1px solid #D6EBE6;
+    border-radius: 22px;
+    padding: 2rem;
+    margin: 0.5rem 0 1.5rem;
+}
+
+.rp-hero h1 {
+    font-size: 2.5rem !important;
+    margin-bottom: 0.5rem;
+}
+
+.rp-hero p {
+    color: #56727A;
+    max-width: 750px;
+}
+
+.rp-pill {
+    display: inline-block;
+    background: #D9F0EA;
+    color: #287568;
+    border: 1px solid #C5E7DE;
+    border-radius: 30px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.9rem !important;
+    }
+
+    .rp-hero {
+        padding: 1.25rem;
+    }
+
+    .rp-hero h1 {
+        font-size: 2rem !important;
+    }
+}
+
+/* ==========================================
+   REPRICE - PROFESSIONAL TOP NAVIGATION
+   ========================================== */
+
+/* Completely hide default sidebar */
+[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"] {
+    display: none !important;
+}
+
+/* Brand */
+.rp-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #203B46;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    padding: 8px 0;
+    white-space: nowrap;
+}
+
+.rp-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: #DDF1EB;
+    color: #398C7D;
+}
+
+/* Horizontal navigation */
+[data-testid="stRadio"] > div[role="radiogroup"] {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Hide radio circles */
+[data-testid="stRadio"] label > div:first-child {
+    display: none !important;
+}
+
+/* Navigation options */
+[data-testid="stRadio"] label {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 9px 13px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+[data-testid="stRadio"] label p {
+    color: #557F9C !important;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Hover */
+[data-testid="stRadio"] label:hover {
+    background: #EAF5F2;
+    border-color: #D5EAE4;
+}
+
+/* Selected navigation option */
+[data-testid="stRadio"] label:has(input:checked) {
+    background: #DDF1EB;
+    border: 1px solid #C6E6DC;
+}
+
+[data-testid="stRadio"] label:has(input:checked) p {
+    color: #287568 !important;
+    font-weight: 750;
+}
+
+/* Divider below navbar */
+.rp-nav-divider {
+    width: 100%;
+    height: 1px;
+    background: #DCEBE8;
+    margin: 8px 0 24px;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    [data-testid="stRadio"] > div[role="radiogroup"] {
+        justify-content: flex-start;
+        gap: 3px;
+    }
+
+    [data-testid="stRadio"] label {
+        padding: 7px 9px;
+    }
+
+    [data-testid="stRadio"] label p {
+        font-size: 12px;
+    }
+}
