@@ -1,365 +1,352 @@
 
-/* ==========================================
-   REPRICE — MINT & CLOUD THEME
-   Complete UI Design
-   ========================================== */
+/* ==========================================================
+   RePrice - Premium Dashboard UI
+   Dusty Clay & Espresso Theme
+   ========================================================== */
 
 :root {
-    --primary: #70BBAA;
-    --primary-dark: #398C7D;
-    --mint-light: #C9E9E5;
-    --cloud: #F0F8F8;
-    --blue: #557F9C;
-    --dark: #203B46;
-    --text: #49636B;
-    --muted: #82969B;
-    --border: #DCEBE8;
+    --background: #F6F1EA;
+    --surface: #FFFCF8;
+    --surface-alt: #F0E9E0;
+    --espresso: #352720;
+    --coffee: #594438;
+    --clay: #B87965;
+    --clay-dark: #98604F;
+    --sage: #8D9B83;
+    --taupe: #B7A597;
+    --border: #E6DCD2;
+    --muted: #8A7D72;
     --white: #FFFFFF;
 }
 
 /* Main application */
 
 .stApp {
-    background: #F7FBFA;
-    color: var(--dark);
-    font-family: "Inter", sans-serif;
+    background: var(--background);
+    color: var(--espresso);
+    font-family: "Inter", "Segoe UI", sans-serif;
 }
 
 [data-testid="stHeader"] {
-    background: rgba(255,255,255,0.9);
+    background: transparent;
 }
 
-.block-container {
-    max-width: 1250px;
-    padding: 2rem 2rem 3rem;
+.main .block-container {
+    max-width: 1450px;
+    padding: 2.2rem 3rem 3rem;
 }
 
-/* Headings */
+/* Typography */
 
 h1, h2, h3, h4 {
-    color: var(--dark) !important;
-    font-weight: 750 !important;
-    letter-spacing: -0.035em;
+    color: var(--espresso) !important;
+    letter-spacing: -0.6px;
+    font-weight: 700 !important;
 }
 
 h1 {
     font-size: 2.35rem !important;
 }
 
-p, li {
-    color: var(--text);
-    line-height: 1.65;
+h2 {
+    font-size: 1.65rem !important;
+}
+
+h3 {
+    font-size: 1.2rem !important;
+}
+
+p, label, .stMarkdown {
+    color: var(--coffee);
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: var(--muted);
+    font-size: 0.85rem;
 }
 
 /* Sidebar */
 
 [data-testid="stSidebar"] {
-    background: #F0F8F8;
-    border-right: 1px solid var(--border);
+    background: var(--espresso);
+    border-right: 1px solid #49392F;
 }
 
 [data-testid="stSidebar"] > div:first-child {
-    padding-top: 1.5rem;
+    background: var(--espresso);
+}
+
+[data-testid="stSidebar"] * {
+    color: #F6F1EA;
 }
 
 [data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2 {
-    color: #315B68 !important;
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #FFFFFF !important;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
-    padding: 0.55rem 0.7rem;
-    border-radius: 10px;
-    transition: background 0.2s ease;
+    background: transparent;
+    padding: 0.7rem 0.85rem;
+    border-radius: 9px;
+    transition: 0.2s ease;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #DCEFEA;
+    background: #594438;
 }
 
-/* Metric cards */
+/* RePrice branding */
 
-[data-testid="stMetric"] {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.15rem;
-    box-shadow: 0 5px 20px rgba(44,91,91,0.05);
-}
-
-[data-testid="stMetricLabel"] {
-    color: var(--muted) !important;
-    font-weight: 600;
-}
-
-[data-testid="stMetricValue"] {
-    color: #347D72 !important;
-    font-weight: 800;
-}
-
-/* Buttons */
-
-.stButton > button,
-.stFormSubmitButton > button {
-    background: var(--primary);
-    color: #123E39;
-    border: 1px solid var(--primary);
-    border-radius: 11px;
-    padding: 0.58rem 1.2rem;
-    font-weight: 700;
-    transition: all 0.2s ease;
-}
-
-.stButton > button:hover,
-.stFormSubmitButton > button:hover {
-    background: var(--primary-dark);
-    color: white;
-    border-color: var(--primary-dark);
-    transform: translateY(-1px);
-}
-
-/* Input fields */
-
-.stTextInput input,
-.stNumberInput input,
-.stTextArea textarea {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--dark);
-}
-
-.stTextInput input:focus,
-.stNumberInput input:focus,
-.stTextArea textarea:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px rgba(112,187,170,0.16);
-}
-
-/* Dropdowns */
-
-[data-baseweb="select"] > div {
-    background: white;
-    border-color: var(--border);
-    border-radius: 10px;
-}
-
-/* Tabs */
-
-[data-testid="stTabs"] [data-baseweb="tab-list"] {
-    gap: 0.5rem;
-    border-bottom: 1px solid var(--border);
-}
-
-[data-testid="stTabs"] button[role="tab"] {
-    color: var(--text);
-    padding: 0.7rem 1rem;
-}
-
-[data-testid="stTabs"] button[aria-selected="true"] {
-    color: var(--primary-dark);
-    border-bottom: 3px solid var(--primary);
-    font-weight: 700;
-}
-
-/* Expanders */
-
-[data-testid="stExpander"] {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-}
-
-/* Dataframes and tables */
-
-[data-testid="stDataFrame"],
-[data-testid="stTable"] {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-/* Alerts */
-
-[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
-/* Charts */
-
-[data-testid="stPlotlyChart"],
-[data-testid="stVegaLiteChart"],
-[data-testid="stPyplot"] {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 0.5rem;
-}
-
-/* Dividers */
-
-hr {
-    border-color: var(--border);
-}
-
-/* Custom hero section */
-
-.rp-hero {
-    background: linear-gradient(
-        120deg,
-        #E7F5F1,
-        #F3F9FC
-    );
-    border: 1px solid #D6EBE6;
-    border-radius: 22px;
-    padding: 2rem;
-    margin: 0.5rem 0 1.5rem;
-}
-
-.rp-hero h1 {
-    font-size: 2.5rem !important;
-    margin-bottom: 0.5rem;
-}
-
-.rp-hero p {
-    color: #56727A;
-    max-width: 750px;
-}
-
-.rp-pill {
-    display: inline-block;
-    background: #D9F0EA;
-    color: #287568;
-    border: 1px solid #C5E7DE;
-    border-radius: 30px;
-    padding: 0.3rem 0.75rem;
-    font-size: 0.76rem;
-    font-weight: 700;
-}
-
-/* Responsive layout */
-
-@media (max-width: 768px) {
-    .block-container {
-        padding: 1rem;
-    }
-
-    h1 {
-        font-size: 1.9rem !important;
-    }
-
-    .rp-hero {
-        padding: 1.25rem;
-    }
-
-    .rp-hero h1 {
-        font-size: 2rem !important;
-    }
-}
-
-/* ==========================================
-   REPRICE - PROFESSIONAL TOP NAVIGATION
-   ========================================== */
-
-/* Completely hide default sidebar */
-[data-testid="stSidebar"],
-[data-testid="stSidebarCollapsedControl"] {
-    display: none !important;
-}
-
-/* Brand */
 .rp-brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #203B46;
-    font-size: 25px;
+    color: #FFFFFF;
+    font-size: 1.5rem;
     font-weight: 800;
-    letter-spacing: -1px;
-    padding: 8px 0;
-    white-space: nowrap;
+    letter-spacing: -0.5px;
+    padding: 12px 0;
 }
 
 .rp-brand-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    background: #DDF1EB;
-    color: #398C7D;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--clay);
+    color: white;
 }
 
-/* Horizontal navigation */
-[data-testid="stRadio"] > div[role="radiogroup"] {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 6px;
+.rp-nav-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1rem 0 1.7rem;
 }
 
-/* Hide radio circles */
-[data-testid="stRadio"] label > div:first-child {
-    display: none !important;
+/* Metric cards */
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 19px 20px;
+    box-shadow: 0 3px 12px rgba(53, 39, 32, 0.035);
+    min-height: 112px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Navigation options */
-[data-testid="stRadio"] label {
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    padding: 9px 13px;
-    transition: all 0.2s ease;
-    cursor: pointer;
+[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(53, 39, 32, 0.07);
 }
 
-[data-testid="stRadio"] label p {
-    color: #557F9C !important;
-    font-size: 13px;
+[data-testid="stMetricLabel"] {
+    color: var(--muted) !important;
+    font-size: 0.85rem;
     font-weight: 600;
-    white-space: nowrap;
 }
 
-/* Hover */
-[data-testid="stRadio"] label:hover {
-    background: #EAF5F2;
-    border-color: #D5EAE4;
-}
-
-/* Selected navigation option */
-[data-testid="stRadio"] label:has(input:checked) {
-    background: #DDF1EB;
-    border: 1px solid #C6E6DC;
-}
-
-[data-testid="stRadio"] label:has(input:checked) p {
-    color: #287568 !important;
+[data-testid="stMetricValue"] {
+    color: var(--espresso) !important;
+    font-size: 1.75rem;
     font-weight: 750;
 }
 
-/* Divider below navbar */
-.rp-nav-divider {
-    width: 100%;
-    height: 1px;
-    background: #DCEBE8;
-    margin: 8px 0 24px;
+[data-testid="stMetricDelta"] {
+    font-size: 0.78rem;
+}
+
+/* Cards and containers */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--coffee);
+    font-weight: 600;
+    padding: 12px 18px;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--clay-dark) !important;
+    border-bottom-color: var(--clay) !important;
+}
+
+/* Buttons */
+
+.stButton button,
+.stFormSubmitButton button {
+    background: var(--coffee);
+    color: white;
+    border: 1px solid var(--coffee);
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 0.55rem 1.2rem;
+    font-weight: 650;
+    transition: all 0.2s ease;
+}
+
+.stButton button:hover,
+.stFormSubmitButton button:hover {
+    background: var(--clay-dark);
+    border-color: var(--clay-dark);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Inputs */
+
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox [data-baseweb="select"],
+.stMultiSelect [data-baseweb="select"] {
+    background: var(--surface);
+    border-color: var(--border);
+    border-radius: 9px;
+    color: var(--espresso);
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus {
+    border-color: var(--clay);
+    box-shadow: 0 0 0 1px var(--clay);
+}
+
+[data-testid="stForm"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+/* Dataframes and tables */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+[data-testid="stDataFrame"] canvas {
+    background: var(--surface) !important;
+    color-scheme: light !important;
+}
+
+/* Alerts */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* Expanders */
+
+[data-testid="stExpander"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Dividers */
+
+hr {
+    border-color: var(--border) !important;
+    margin: 1.6rem 0;
+}
+
+/* Charts */
+
+[data-testid="stImage"],
+.stPlotlyChart {
+    border-radius: 12px;
+}
+
+/* Radio buttons */
+
+.stRadio [role="radiogroup"] {
+    gap: 12px;
 }
 
 /* Responsive layout */
-@media (max-width: 900px) {
-    [data-testid="stRadio"] > div[role="radiogroup"] {
-        justify-content: flex-start;
-        gap: 3px;
+
+@media screen and (max-width: 900px) {
+    .main .block-container {
+        padding: 1.2rem 1rem 2rem;
     }
 
-    [data-testid="stRadio"] label {
-        padding: 7px 9px;
+    h1 {
+        font-size: 1.8rem !important;
     }
 
-    [data-testid="stRadio"] label p {
-        font-size: 12px;
+    [data-testid="stMetricValue"] {
+        font-size: 1.35rem;
     }
 }
+
+@media screen and (max-width: 600px) {
+    .main .block-container {
+        padding: 1rem 0.8rem 2rem;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 13px;
+    }
+}
+
+
+/* ===== RePrice Cursor Following Glow ===== */
+
+.stApp {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background: radial-gradient(
+        350px circle at var(--mouse-x) var(--mouse-y),
+        rgba(88, 166, 255, 0.13),
+        transparent 70%
+    );
+}
+
+/* Smooth card hover glow */
+div[data-testid="stMetric"],
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+div[data-testid="stMetric"]:hover,
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    box-shadow: 0 8px 28px rgba(88, 166, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+/* Button hover */
+.stButton button {
+    transition: all 0.25s ease;
+}
+
+.stButton button:hover {
+    box-shadow: 0 0 18px rgba(88, 166, 255, 0.25);
+    transform: translateY(-1px);
+}
+

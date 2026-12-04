@@ -7,7 +7,6 @@ Streamlit dashboard:
 2. Dataset Insights
 3. Price Prediction
 4. Model Comparison
-5. About Project
 
 Machine Learning logic is implemented in model.py.
 """
@@ -34,9 +33,9 @@ st.set_page_config(
     layout="wide"
 )
 
-NE_COLOR = "#1F4E79"
-GD_COLOR = "#3FB950"
-NEUTRAL_COLOR = "#7A8794"
+NE_COLOR = "#594438"
+GD_COLOR = "#8D9B83"
+NEUTRAL_COLOR = "#B7A597"
 
 CSS_PATH = Path(__file__).parent / "assets" / "style.css"
 
@@ -48,6 +47,43 @@ if CSS_PATH.exists():
         f"<style>{custom_css}</style>",
         unsafe_allow_html=True
     )
+
+import streamlit.components.v1 as components
+
+components.html("""
+<script>
+const parentDoc = window.parent.document;
+const root = parentDoc.querySelector('.stApp');
+
+if (root) {
+    let glow = parentDoc.getElementById('cursor-glow');
+
+    if (!glow) {
+        glow = parentDoc.createElement('div');
+        glow.id = 'cursor-glow';
+
+        Object.assign(glow.style, {
+            position: 'fixed',
+            width: '420px',
+            height: '420px',
+            borderRadius: '50%',
+            pointerEvents: 'none',
+            zIndex: '999999',
+            background: 'radial-gradient(circle, rgba(88,166,255,0.16), rgba(63,185,80,0.07) 35%, transparent 70%)',
+            transform: 'translate(-50%, -50%)',
+            transition: 'left 0.06s linear, top 0.06s linear'
+        });
+
+        parentDoc.body.appendChild(glow);
+    }
+
+    parentDoc.addEventListener('mousemove', function(e) {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+    });
+}
+</script>
+""", height=0)
 
 
 # ----------------------------------------------------------------------------
@@ -103,6 +139,17 @@ def get_trained(
 # ----------------------------------------------------------------------------
 
 def show_figure(fig):
+    fig.patch.set_facecolor("#FFFCF8")
+
+    for ax in fig.axes:
+        ax.set_facecolor("#FFFCF8")
+        ax.tick_params(colors="#594438")
+        ax.xaxis.label.set_color("#594438")
+        ax.yaxis.label.set_color("#594438")
+        ax.title.set_color("#352720")
+        ax.spines["bottom"].set_color("#E6DCD2")
+        ax.spines["left"].set_color("#E6DCD2")
+
     st.pyplot(fig)
     plt.close(fig)
 
@@ -125,8 +172,38 @@ def get_categories(df, column):
 
 def money(value):
     """Format a numeric value as Indian Rupees."""
-
     return f"₹{value:,.0f}"
+
+
+def get_phone_reference_details(clean, brand, phone_model):
+    """
+    Get dataset-based launch price and launch year.
+
+    Exact brand-model match is preferred.
+    Brand-level median is used as a fallback.
+    """
+
+    matched = clean[
+        (clean["brand"].astype(str) == str(brand)) &
+        (clean["model"].astype(str) == str(phone_model))
+    ]
+
+    if matched.empty:
+        matched = clean[
+            clean["brand"].astype(str) == str(brand)
+        ]
+
+    if matched.empty:
+        matched = clean
+
+    return {
+        "launch_price_inr": float(
+            matched["launch_price_inr"].median()
+        ),
+        "launch_year": int(
+            round(matched["launch_year"].median())
+        )
+    }
 
 
 # ----------------------------------------------------------------------------
@@ -197,17 +274,20 @@ def page_home():
 
     with col1:
         st.markdown("**Dataset Insights**")
-        st.write("Explore smartphone records, data quality and visualizations.")
+        st.write(
+            "Explore smartphone records, data quality and visualizations."
+        )
 
         st.markdown("**Price Prediction**")
-        st.write("Enter smartphone details to estimate its resale price.")
+        st.write(
+            "Enter smartphone details to estimate its resale price."
+        )
 
     with col2:
         st.markdown("**Model Comparison**")
-        st.write("Compare the performance of both machine learning algorithms.")
-
-        st.markdown("**About Project**")
-        st.write("Understand the methodology, technologies and limitations.")
+        st.write(
+            "Compare the performance of both machine learning algorithms."
+        )
 
     st.caption(
         "RePrice — A Linear Regression based smartphone resale price estimator."
@@ -224,9 +304,7 @@ def page_dataset_insights():
 
     st.title("Dataset Insights")
 
-    st.caption(
-        "Source file: data/indian_used_phones.csv"
-    )
+    st.caption("Source file: data/indian_used_phones.csv")
 
     tab_preview, tab_quality, tab_charts = st.tabs(
         [
@@ -236,7 +314,6 @@ def page_dataset_insights():
         ]
     )
 
-    # Preview tab
     with tab_preview:
 
         col1, col2 = st.columns(2)
@@ -265,7 +342,6 @@ def page_dataset_insights():
             use_container_width=True
         )
 
-    # Data quality tab
     with tab_quality:
 
         st.markdown("### Missing Values")
@@ -350,7 +426,6 @@ def page_dataset_insights():
         else:
             st.success("No impossible numeric values detected.")
 
-    # Charts tab
     with tab_charts:
 
         st.markdown("### Brand Distribution")
@@ -391,6 +466,7 @@ def page_dataset_insights():
 
             ax.set_xlabel("Estimated Resale Price (INR)")
             ax.set_ylabel("Number of Phones")
+
             ax.xaxis.set_major_formatter(
                 plt.FuncFormatter(
                     lambda x, _: f"₹{x / 1000:.0f}K"
@@ -490,8 +566,9 @@ def page_prediction():
     )
 
     st.info(
-        "Choose the closest matching details. "
-        "The model uses the dataset categories and numeric ranges."
+        "Original launch price and launch year are automatically "
+        "referenced from the dataset. You only need to enter the "
+        "phone's specifications and current condition."
     )
 
     median = clean[model.NUMERIC].median()
@@ -522,22 +599,6 @@ def page_prediction():
             seller_type = st.selectbox(
                 "Seller Type",
                 get_categories(clean, "seller_type")
-            )
-
-            launch_price = st.number_input(
-                "Original Launch Price (₹)",
-                min_value=1.0,
-                max_value=500000.0,
-                value=float(median["launch_price_inr"]),
-                step=500.0
-            )
-
-            launch_year = st.number_input(
-                "Launch Year",
-                min_value=2000,
-                max_value=2035,
-                value=int(round(median["launch_year"])),
-                step=1
             )
 
             age = st.number_input(
@@ -658,8 +719,17 @@ def page_prediction():
         )
 
     if not submitted:
-        st.caption("Fill in the details and click Estimate Resale Price.")
+        st.caption(
+            "Fill in the details and click Estimate Resale Price."
+        )
         return
+
+    # Automatically obtain launch details from the dataset
+    reference = get_phone_reference_details(
+        clean,
+        brand,
+        phone_model
+    )
 
     inputs = {
         "brand": brand,
@@ -678,8 +748,10 @@ def page_prediction():
         "invoice": invoice,
         "warranty": warranty,
 
-        "launch_price_inr": launch_price,
-        "launch_year": launch_year,
+        # Internally populated model features
+        "launch_price_inr": reference["launch_price_inr"],
+        "launch_year": reference["launch_year"],
+
         "age_years": age,
         "ram_gb": ram,
         "storage_gb": storage,
@@ -705,9 +777,74 @@ def page_prediction():
         st.error(f"Prediction failed: {error}")
         return
 
+    # Calculate combined estimate
+    estimated_price = (
+        float(result["normal_equation"]) +
+        float(result["gradient_descent"])
+    ) / 2
+
+    original_price = reference["launch_price_inr"]
+
+    price_difference = original_price - estimated_price
+
+    if original_price > 0:
+        depreciation_pct = (
+            price_difference / original_price
+        ) * 100
+    else:
+        depreciation_pct = 0
+
     st.divider()
 
-    st.markdown("### Estimated Resale Price")
+    st.markdown("### Device Price Summary")
+
+    st.caption(
+        f"Selected Device: {brand} {phone_model}"
+    )
+
+    price_col1, price_col2, price_col3 = st.columns(3)
+
+    price_col1.metric(
+        "Original Launch Price",
+        money(original_price)
+    )
+
+    price_col2.metric(
+        "Estimated Resale Value",
+        money(estimated_price)
+    )
+
+    if price_difference >= 0:
+
+        price_col3.metric(
+            "Estimated Price Depreciation",
+            money(price_difference),
+            delta=f"{depreciation_pct:.1f}% depreciation",
+            delta_color="inverse"
+        )
+
+    else:
+
+        price_col3.metric(
+            "Estimated Price Difference",
+            money(abs(price_difference)),
+            delta=f"{abs(depreciation_pct):.1f}% above reference",
+            delta_color="normal"
+        )
+
+    st.caption(
+        f"Dataset reference launch year: {reference['launch_year']}"
+    )
+
+    st.info(
+        "The original launch price and launch year are dataset-based "
+        "reference values. They are not verified historical prices "
+        "for the exact device."
+    )
+
+    st.divider()
+
+    st.markdown("### Model-wise Prediction")
 
     col1, col2 = st.columns(2)
 
@@ -722,7 +859,8 @@ def page_prediction():
     )
 
     gap = abs(
-        result["normal_equation"] - result["gradient_descent"]
+        result["normal_equation"] -
+        result["gradient_descent"]
     )
 
     st.caption(
@@ -758,7 +896,8 @@ def page_prediction():
         )
 
     st.caption(
-        "This is an experimental model estimate based on a synthetic dataset, "
+        "The combined estimate is the average of the two model predictions. "
+        "This is an experimental estimate based on a synthetic dataset, "
         "not a guaranteed selling price or live market valuation."
     )
 
@@ -1082,151 +1221,17 @@ def page_model_comparison():
 
 
 # ----------------------------------------------------------------------------
-# PAGE 5: ABOUT PROJECT
-# ----------------------------------------------------------------------------
-
-def page_about():
-
-    raw, clean, report = get_data()
-
-    st.title("About RePrice")
-
-    st.markdown("### Project Objective")
-
-    st.write(
-        "RePrice is a machine learning project designed to estimate "
-        "the resale value of used smartphones. It uses Linear Regression "
-        "implemented from scratch and compares two optimization approaches."
-    )
-
-    st.divider()
-
-    st.markdown("### Technologies Used")
-
-    st.markdown(
-        "- **Python** — Core programming language\n"
-        "- **NumPy** — Matrix operations and model calculations\n"
-        "- **Pandas** — Dataset loading and cleaning\n"
-        "- **Matplotlib** — Data visualizations\n"
-        "- **Streamlit** — Interactive web dashboard\n"
-        "- **Linear Regression** — Machine learning algorithm\n"
-        "- **scikit-learn** — Not used for model training"
-    )
-
-    st.divider()
-
-    st.markdown("### Machine Learning Algorithms")
-
-    st.markdown("**1. Normal Equation**")
-
-    st.latex(
-        r"\\theta = (X^T X)^{-1}X^T y"
-    )
-
-    st.write(
-        "The implementation uses the pseudoinverse of the feature matrix "
-        "to calculate the least-squares weights directly."
-    )
-
-    st.markdown("**2. Gradient Descent**")
-
-    st.latex(
-        r"\\theta := \\theta - \\alpha \\frac{1}{m}X^T(X\\theta-y)"
-    )
-
-    st.write(
-        "Gradient Descent repeatedly updates model weights to reduce "
-        "the cost function."
-    )
-
-    st.markdown("**3. Evaluation Metrics**")
-
-    st.markdown(
-        "- **MAE:** Mean Absolute Error\n"
-        "- **MSE:** Mean Squared Error\n"
-        "- **RMSE:** Root Mean Squared Error\n"
-        "- **R²:** Coefficient of Determination"
-    )
-
-    st.divider()
-
-    st.markdown("### Project Methodology")
-
-    st.markdown(
-        "1. Load the smartphone dataset.\n"
-        "2. Clean text, binary and numeric columns.\n"
-        "3. Remove duplicate records and rows without target prices.\n"
-        "4. Split data into 80% training and 20% testing.\n"
-        "5. Fill missing values using training-data statistics.\n"
-        "6. Standardize numeric features and encode categorical features.\n"
-        "7. Train both Linear Regression algorithms.\n"
-        "8. Evaluate both models using the same test records.\n"
-        "9. Use the trained models to estimate smartphone resale prices."
-    )
-
-    st.divider()
-
-    st.markdown("### Dataset Information")
-
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric("Total Records", f"{len(raw):,}")
-    col2.metric("Clean Records", f"{len(clean):,}")
-    col3.metric("Total Columns", raw.shape[1])
-
-    st.write(
-        f"The dataset file is `data/indian_used_phones.csv`. "
-        f"The prediction target is `{model.TARGET}`."
-    )
-
-    st.warning(
-        "Dataset limitation: This is a synthetic, India-oriented dataset. "
-        "It does not represent verified completed sales or live market listings. "
-        "Predictions should be treated as experimental estimates."
-    )
-
-    st.divider()
-
-    st.markdown("### Limitations")
-
-    st.markdown(
-        "- The dataset is synthetic and may not fully represent actual resale markets.\n"
-        "- Linear Regression may not capture complex relationships between features.\n"
-        "- Predictions depend on the quality and coverage of training data.\n"
-        "- Market prices can change with demand, location and product availability.\n"
-        "- Estimates are not guaranteed selling prices."
-    )
-
-    st.markdown("### Future Improvements")
-
-    st.markdown(
-        "- Integrate verified real-world resale transaction data.\n"
-        "- Add more smartphone specifications and condition details.\n"
-        "- Experiment with regularization and other regression algorithms.\n"
-        "- Add cross-validation for more reliable evaluation.\n"
-        "- Retrain the model as new data becomes available."
-    )
-
-
-# ----------------------------------------------------------------------------
-# 6. NAVIGATION
+# 5. SIDEBAR NAVIGATION
 # ----------------------------------------------------------------------------
 
 PAGES = {
     "Home": page_home,
     "Dataset Insights": page_dataset_insights,
     "Price Prediction": page_prediction,
-    "Model Comparison": page_model_comparison,
-    "About Project": page_about
+    "Model Comparison": page_model_comparison
 }
 
-
-nav_col1, nav_col2 = st.columns(
-    [1, 5],
-    vertical_alignment="center"
-)
-
-with nav_col1:
+with st.sidebar:
 
     st.markdown(
         """
@@ -1234,22 +1239,91 @@ with nav_col1:
             <span class="rp-brand-icon">✦</span>
             <span>RePrice</span>
         </div>
+        <p style="color:#B7A597;font-size:12px;margin-top:-8px;">
+            SMARTPHONE RESALE ANALYTICS
+        </p>
         """,
         unsafe_allow_html=True
     )
 
-with nav_col2:
+    st.divider()
+
+    st.caption("MAIN MENU")
 
     choice = st.radio(
-        "Main Navigation",
+        "Navigation",
         options=list(PAGES.keys()),
-        horizontal=True,
+        format_func=lambda page: {
+            "Home": "⌂  Home",
+            "Dataset Insights": "▦  Dataset Insights",
+            "Price Prediction": "◈  Price Prediction",
+            "Model Comparison": "▥  Model Comparison"
+        }[page],
         label_visibility="collapsed",
         key="main_navigation"
     )
 
+    st.divider()
+
+    st.markdown(
+        """
+        <div style="
+            background:#594438;
+            padding:14px;
+            border-radius:12px;
+            margin-top:20px;
+        ">
+            <p style="font-size:12px;color:#D9C9BC;margin:0;">
+                PROJECT
+            </p>
+            <p style="font-size:14px;font-weight:700;color:white;margin:6px 0;">
+                RePrice ML
+            </p>
+            <p style="font-size:11px;color:#D9C9BC;margin:0;">
+                Linear Regression<br>
+                Normal Equation & Gradient Descent
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        """
+        <p style="
+            color:#B7A597;
+            font-size:11px;
+            margin-top:30px;
+            text-align:center;
+        ">
+            RePrice • Machine Learning Project
+        </p>
+        """,
+        unsafe_allow_html=True
+    )
+
 st.markdown(
-    '<div class="rp-nav-divider"></div>',
+    """
+    <div style="
+        display:flex;
+        justify-content:flex-end;
+        align-items:center;
+        padding:4px 0 14px;
+        border-bottom:1px solid #E6DCD2;
+        margin-bottom:22px;
+    ">
+        <span style="
+            background:#E9EEE5;
+            color:#53664D;
+            padding:7px 12px;
+            border-radius:20px;
+            font-size:12px;
+            font-weight:600;
+        ">
+            ● ML MODEL DASHBOARD
+        </span>
+    </div>
+    """,
     unsafe_allow_html=True
 )
 
